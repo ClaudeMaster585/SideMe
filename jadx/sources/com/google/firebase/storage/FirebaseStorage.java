@@ -1,0 +1,214 @@
+package com.google.firebase.storage;
+
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import androidx.credentials.exceptions.publickeycredential.DomExceptionUtils;
+import com.google.android.gms.common.internal.Preconditions;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.appcheck.AppCheckTokenResult;
+import com.google.firebase.appcheck.interop.AppCheckTokenListener;
+import com.google.firebase.appcheck.interop.InteropAppCheckTokenProvider;
+import com.google.firebase.auth.internal.InternalAuthProvider;
+import com.google.firebase.emulators.EmulatedServiceSettings;
+import com.google.firebase.firestore.util.ExponentialBackoff;
+import com.google.firebase.inject.Provider;
+import com.google.firebase.storage.internal.Util;
+import defpackage.qz1;
+import java.io.UnsupportedEncodingException;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class FirebaseStorage {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
+    private static final String STORAGE_BUCKET_WITH_PATH_EXCEPTION = "The storage Uri cannot contain a path element.";
+    private static final String STORAGE_URI_PARSE_EXCEPTION = "The storage Uri could not be parsed.";
+    private static final String TAG = "FirebaseStorage";
+    private EmulatedServiceSettings emulatorSettings;
+    private final FirebaseApp mApp;
+    private final Provider<InteropAppCheckTokenProvider> mAppCheckProvider;
+    private final Provider<InternalAuthProvider> mAuthProvider;
+    private final String mBucketName;
+    private long sMaxUploadRetry = 600000;
+    private long sMaxChunkUploadRetry = ExponentialBackoff.DEFAULT_BACKOFF_MAX_DELAY_MS;
+    private long sMaxDownloadRetry = 600000;
+    private long sMaxQueryRetry = 120000;
+
+    public FirebaseStorage(String str, FirebaseApp firebaseApp, Provider<InternalAuthProvider> provider, Provider<InteropAppCheckTokenProvider> provider2) {
+        this.mBucketName = str;
+        this.mApp = firebaseApp;
+        this.mAuthProvider = provider;
+        this.mAppCheckProvider = provider2;
+        if (provider2 == null || provider2.get() == null) {
+            return;
+        }
+        provider2.get().addAppCheckTokenListener(new AppCheckTokenListener() { // from class: com.google.firebase.storage.FirebaseStorage.1
+            @Override // com.google.firebase.appcheck.interop.AppCheckTokenListener
+            public void onAppCheckTokenChanged(AppCheckTokenResult appCheckTokenResult) {
+            }
+        });
+    }
+
+    private String getBucketName() {
+        return this.mBucketName;
+    }
+
+    public static FirebaseStorage getInstance(FirebaseApp firebaseApp) {
+        Preconditions.checkArgument(firebaseApp != null, "Null is not a valid value for the FirebaseApp.");
+        String storageBucket = firebaseApp.getOptions().getStorageBucket();
+        if (storageBucket == null) {
+            return getInstanceImpl(firebaseApp, null);
+        }
+        try {
+            return getInstanceImpl(firebaseApp, Util.normalize(firebaseApp, "gs://" + firebaseApp.getOptions().getStorageBucket()));
+        } catch (UnsupportedEncodingException e) {
+            Log.e(TAG, "Unable to parse bucket:".concat(storageBucket), e);
+            qz1.g(STORAGE_URI_PARSE_EXCEPTION);
+            return null;
+        }
+    }
+
+    private static FirebaseStorage getInstanceImpl(FirebaseApp firebaseApp, Uri uri) {
+        String host = uri != null ? uri.getHost() : null;
+        if (uri != null && !TextUtils.isEmpty(uri.getPath())) {
+            qz1.g(STORAGE_BUCKET_WITH_PATH_EXCEPTION);
+            return null;
+        }
+        Preconditions.checkNotNull(firebaseApp, "Provided FirebaseApp must not be null.");
+        FirebaseStorageComponent firebaseStorageComponent = (FirebaseStorageComponent) firebaseApp.get(FirebaseStorageComponent.class);
+        Preconditions.checkNotNull(firebaseStorageComponent, "Firebase Storage component is not present.");
+        return firebaseStorageComponent.get(host);
+    }
+
+    public FirebaseApp getApp() {
+        return this.mApp;
+    }
+
+    public InteropAppCheckTokenProvider getAppCheckProvider() {
+        Provider<InteropAppCheckTokenProvider> provider = this.mAppCheckProvider;
+        if (provider != null) {
+            return provider.get();
+        }
+        return null;
+    }
+
+    public InternalAuthProvider getAuthProvider() {
+        Provider<InternalAuthProvider> provider = this.mAuthProvider;
+        if (provider != null) {
+            return provider.get();
+        }
+        return null;
+    }
+
+    public EmulatedServiceSettings getEmulatorSettings() {
+        return this.emulatorSettings;
+    }
+
+    public long getMaxChunkUploadRetry() {
+        return this.sMaxChunkUploadRetry;
+    }
+
+    public long getMaxDownloadRetryTimeMillis() {
+        return this.sMaxDownloadRetry;
+    }
+
+    public long getMaxOperationRetryTimeMillis() {
+        return this.sMaxQueryRetry;
+    }
+
+    public long getMaxUploadRetryTimeMillis() {
+        return this.sMaxUploadRetry;
+    }
+
+    public StorageReference getReference(String str) {
+        Preconditions.checkArgument(!TextUtils.isEmpty(str), "location must not be null or empty");
+        String lowerCase = str.toLowerCase();
+        if (!lowerCase.startsWith("gs://") && !lowerCase.startsWith("https://") && !lowerCase.startsWith("http://")) {
+            return getReference().child(str);
+        }
+        qz1.g("location should not be a full URL.");
+        return null;
+    }
+
+    public StorageReference getReferenceFromUrl(String str) {
+        Preconditions.checkArgument(!TextUtils.isEmpty(str), "location must not be null or empty");
+        String lowerCase = str.toLowerCase();
+        if (!lowerCase.startsWith("gs://") && !lowerCase.startsWith("https://") && !lowerCase.startsWith("http://")) {
+            qz1.g(STORAGE_URI_PARSE_EXCEPTION);
+            return null;
+        }
+        try {
+            Uri uriNormalize = Util.normalize(this.mApp, str);
+            if (uriNormalize != null) {
+                return getReference(uriNormalize);
+            }
+            throw new IllegalArgumentException(STORAGE_URI_PARSE_EXCEPTION);
+        } catch (UnsupportedEncodingException e) {
+            Log.e(TAG, "Unable to parse location:".concat(str), e);
+            qz1.g(STORAGE_URI_PARSE_EXCEPTION);
+            return null;
+        }
+    }
+
+    public void setMaxChunkUploadRetry(long j) {
+        this.sMaxChunkUploadRetry = j;
+    }
+
+    public void setMaxDownloadRetryTimeMillis(long j) {
+        this.sMaxDownloadRetry = j;
+    }
+
+    public void setMaxOperationRetryTimeMillis(long j) {
+        this.sMaxQueryRetry = j;
+    }
+
+    public void setMaxUploadRetryTimeMillis(long j) {
+        this.sMaxUploadRetry = j;
+    }
+
+    public void useEmulator(String str, int i) {
+        this.emulatorSettings = new EmulatedServiceSettings(str, i);
+    }
+
+    public StorageReference getReference() {
+        if (!TextUtils.isEmpty(getBucketName())) {
+            return getReference(new Uri.Builder().scheme("gs").authority(getBucketName()).path(DomExceptionUtils.SEPARATOR).build());
+        }
+        qz1.o("FirebaseApp was not initialized with a bucket name.");
+        return null;
+    }
+
+    private StorageReference getReference(Uri uri) {
+        Preconditions.checkNotNull(uri, "uri must not be null");
+        String bucketName = getBucketName();
+        Preconditions.checkArgument(TextUtils.isEmpty(bucketName) || uri.getAuthority().equalsIgnoreCase(bucketName), "The supplied bucketname does not match the storage bucket of the current instance.");
+        return new StorageReference(uri, this);
+    }
+
+    public static FirebaseStorage getInstance(String str) {
+        FirebaseApp firebaseApp = FirebaseApp.getInstance();
+        Preconditions.checkArgument(firebaseApp != null, "You must call FirebaseApp.initialize() first.");
+        return getInstance(firebaseApp, str);
+    }
+
+    public static FirebaseStorage getInstance() {
+        FirebaseApp firebaseApp = FirebaseApp.getInstance();
+        Preconditions.checkArgument(firebaseApp != null, "You must call FirebaseApp.initialize() first.");
+        return getInstance(firebaseApp);
+    }
+
+    public static FirebaseStorage getInstance(FirebaseApp firebaseApp, String str) {
+        Preconditions.checkArgument(firebaseApp != null, "Null is not a valid value for the FirebaseApp.");
+        Preconditions.checkArgument(str != null, "Null is not a valid value for the Firebase Storage URL.");
+        if (str.toLowerCase().startsWith("gs://")) {
+            try {
+                return getInstanceImpl(firebaseApp, Util.normalize(firebaseApp, str));
+            } catch (UnsupportedEncodingException e) {
+                Log.e(TAG, "Unable to parse url:".concat(str), e);
+                qz1.g(STORAGE_URI_PARSE_EXCEPTION);
+                return null;
+            }
+        }
+        qz1.g("Please use a gs:// URL for your Firebase Storage bucket.");
+        return null;
+    }
+}

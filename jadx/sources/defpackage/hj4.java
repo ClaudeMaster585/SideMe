@@ -1,0 +1,32 @@
+package defpackage;
+
+import java.util.List;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class hj4 {
+    public static final Object[] a = new Object[0];
+    public static final bb4 b = new bb4(0);
+
+    public static final void a(int i, List list) {
+        int size = list.size();
+        if (i < 0 || i >= size) {
+            t32.u(pp3.k(i, size, "Index ", " is out of bounds. The list has ", " elements."));
+        }
+    }
+
+    public static final void b(List list, int i, int i2) {
+        int size = list.size();
+        if (i > i2) {
+            qz1.g(pp3.k(i, i2, "Indices are out of order. fromIndex (", ") is greater than toIndex (", ")."));
+            return;
+        }
+        if (i < 0) {
+            t32.u(pp3.m(i, "fromIndex (", ") is less than 0."));
+            return;
+        }
+        if (i2 <= size) {
+            return;
+        }
+        throw new IndexOutOfBoundsException("toIndex (" + i2 + ") is more than than the list size (" + size + ')');
+    }
+}

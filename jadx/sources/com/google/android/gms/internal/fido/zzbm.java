@@ -1,0 +1,79 @@
+package com.google.android.gms.internal.fido;
+
+import com.google.firebase.analytics.FirebaseAnalytics;
+import defpackage.n64;
+import defpackage.pp3;
+import defpackage.qz1;
+import defpackage.t32;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class zzbm {
+    public static int zza(int i, int i2, String str) {
+        String strZza;
+        if (i >= 0 && i < i2) {
+            return i;
+        }
+        if (i < 0) {
+            strZza = zzbo.zza("%s (%s) must not be negative", FirebaseAnalytics.Param.INDEX, Integer.valueOf(i));
+        } else {
+            if (i2 < 0) {
+                qz1.g(pp3.l(i2, "negative size: "));
+                return 0;
+            }
+            strZza = zzbo.zza("%s (%s) must be less than size (%s)", FirebaseAnalytics.Param.INDEX, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        throw new IndexOutOfBoundsException(strZza);
+    }
+
+    public static int zzb(int i, int i2, String str) {
+        if (i >= 0 && i <= i2) {
+            return i;
+        }
+        t32.u(zzg(i, i2, FirebaseAnalytics.Param.INDEX));
+        return 0;
+    }
+
+    public static void zzc(boolean z) {
+        if (z) {
+            return;
+        }
+        n64.u();
+    }
+
+    public static void zzd(boolean z, String str, char c) {
+        if (z) {
+            return;
+        }
+        qz1.g(zzbo.zza(str, Character.valueOf(c)));
+    }
+
+    public static void zze(int i, int i2, int i3) {
+        String strZzg;
+        if (i < 0 || i2 < i || i2 > i3) {
+            if (i < 0 || i > i3) {
+                strZzg = zzg(i, i3, "start index");
+            } else {
+                strZzg = (i2 < 0 || i2 > i3) ? zzg(i2, i3, "end index") : zzbo.zza("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            }
+            throw new IndexOutOfBoundsException(strZzg);
+        }
+    }
+
+    public static void zzf(boolean z, Object obj) {
+        if (z) {
+            return;
+        }
+        qz1.o((String) obj);
+    }
+
+    private static String zzg(int i, int i2, String str) {
+        if (i < 0) {
+            return zzbo.zza("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return zzbo.zza("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        qz1.g(pp3.l(i2, "negative size: "));
+        return null;
+    }
+}

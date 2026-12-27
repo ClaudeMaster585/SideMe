@@ -1,0 +1,8 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes3.dex */
+public interface d96 {
+    Object a();
+
+    void e(Object obj);
+}

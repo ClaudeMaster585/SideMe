@@ -1,0 +1,68 @@
+.class public final Lcom/google/firebase/functions/StreamResponse$Result;
+.super Lcom/google/firebase/functions/StreamResponse;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/firebase/functions/StreamResponse;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Result"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0005\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0004\u0008\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0008\n\u0000\u001a\u0004\u0008\u0006\u0010\u0007\u00a8\u0006\u0008"
+    }
+    d2 = {
+        "Lcom/google/firebase/functions/StreamResponse$Result;",
+        "Lcom/google/firebase/functions/StreamResponse;",
+        "result",
+        "Lcom/google/firebase/functions/HttpsCallableResult;",
+        "<init>",
+        "(Lcom/google/firebase/functions/HttpsCallableResult;)V",
+        "getResult",
+        "()Lcom/google/firebase/functions/HttpsCallableResult;",
+        "com.google.firebase-firebase-functions"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private final result:Lcom/google/firebase/functions/HttpsCallableResult;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/firebase/functions/HttpsCallableResult;)V
+    .locals 1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lcom/google/firebase/functions/StreamResponse;-><init>(Lxk1;)V
+
+    iput-object p1, p0, Lcom/google/firebase/functions/StreamResponse$Result;->result:Lcom/google/firebase/functions/HttpsCallableResult;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getResult()Lcom/google/firebase/functions/HttpsCallableResult;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/firebase/functions/StreamResponse$Result;->result:Lcom/google/firebase/functions/HttpsCallableResult;
+
+    return-object p0
+.end method

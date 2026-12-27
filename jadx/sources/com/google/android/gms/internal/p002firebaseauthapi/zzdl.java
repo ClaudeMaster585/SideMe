@@ -1,0 +1,109 @@
+package com.google.android.gms.internal.p002firebaseauthapi;
+
+import defpackage.qz1;
+import defpackage.xr7;
+import java.security.GeneralSecurityException;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class zzdl extends zzcw {
+    private final zzdq zza;
+    private final zzaal zzb;
+    private final zzaaj zzc;
+    private final Integer zzd;
+
+    private zzdl(zzdq zzdqVar, zzaal zzaalVar, zzaaj zzaajVar, Integer num) {
+        this.zza = zzdqVar;
+        this.zzb = zzaalVar;
+        this.zzc = zzaajVar;
+        this.zzd = num;
+    }
+
+    public static zza zze() {
+        return new zza();
+    }
+
+    @Override // com.google.android.gms.internal.p002firebaseauthapi.zzcw, com.google.android.gms.internal.p002firebaseauthapi.zzbi
+    public final /* synthetic */ zzcb zza() {
+        return (zzdq) zza();
+    }
+
+    @Override // com.google.android.gms.internal.p002firebaseauthapi.zzbi
+    public final Integer zzb() {
+        return this.zzd;
+    }
+
+    @Override // com.google.android.gms.internal.p002firebaseauthapi.zzcw
+    /* JADX INFO: renamed from: zzc */
+    public final /* synthetic */ zzcy zza() {
+        return this.zza;
+    }
+
+    @Override // com.google.android.gms.internal.p002firebaseauthapi.zzcw
+    public final zzaaj zzd() {
+        return this.zzc;
+    }
+
+    public final zzaal zzf() {
+        return this.zzb;
+    }
+
+    public static class zza {
+        private zzdq zza;
+        private zzaal zzb;
+        private Integer zzc;
+
+        private zza() {
+            this.zza = null;
+            this.zzb = null;
+            this.zzc = null;
+        }
+
+        public final zzdl zza() throws GeneralSecurityException {
+            zzaaj zzaajVarZzb;
+            zzdq zzdqVar = this.zza;
+            if (zzdqVar == null || this.zzb == null) {
+                xr7.i("Cannot build without parameters and/or key material");
+                return null;
+            }
+            if (zzdqVar.zzc() != this.zzb.zza()) {
+                xr7.i("Key size mismatch");
+                return null;
+            }
+            if (this.zza.zza() && this.zzc == null) {
+                xr7.i("Cannot create key without ID requirement with parameters with ID requirement");
+                return null;
+            }
+            if (!this.zza.zza() && this.zzc != null) {
+                xr7.i("Cannot create key with ID requirement with parameters without ID requirement");
+                return null;
+            }
+            if (this.zza.zzf() == zzdq.zzb.zzc) {
+                zzaajVarZzb = zzpe.zza;
+            } else if (this.zza.zzf() == zzdq.zzb.zzb) {
+                zzaajVarZzb = zzpe.zza(this.zzc.intValue());
+            } else {
+                if (this.zza.zzf() != zzdq.zzb.zza) {
+                    qz1.o("Unknown AesEaxParameters.Variant: ".concat(String.valueOf(this.zza.zzf())));
+                    return null;
+                }
+                zzaajVarZzb = zzpe.zzb(this.zzc.intValue());
+            }
+            return new zzdl(this.zza, this.zzb, zzaajVarZzb, this.zzc);
+        }
+
+        public final zza zza(zzaal zzaalVar) {
+            this.zzb = zzaalVar;
+            return this;
+        }
+
+        public final zza zza(zzdq zzdqVar) {
+            this.zza = zzdqVar;
+            return this;
+        }
+
+        public final zza zza(Integer num) {
+            this.zzc = num;
+            return this;
+        }
+    }
+}

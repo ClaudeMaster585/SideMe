@@ -1,0 +1,27 @@
+.class public final Ljs3;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field public final a:J
+
+.field public final b:J
+
+.field public final c:I
+
+
+# direct methods
+.method public constructor <init>(JIJ)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-wide p1, p0, Ljs3;->a:J
+
+    iput-wide p4, p0, Ljs3;->b:J
+
+    iput p3, p0, Ljs3;->c:I
+
+    return-void
+.end method

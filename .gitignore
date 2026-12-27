@@ -1,0 +1,13 @@
+# Оригинальные бинарники и большие артефакты — не коммитим
+*.apk
+*.xapk
+*.xapk.bin
+*.aab
+*.apks
+*.dex
+*.idsig
+
+# Системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store

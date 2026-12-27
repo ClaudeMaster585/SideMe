@@ -1,0 +1,13 @@
+package defpackage;
+
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class pk extends wf2 implements Function0 {
+    public static final pk a = new pk(0, dx1.class, "<init>", "<init>()V", 0);
+
+    @Override // kotlin.jvm.functions.Function0
+    public final Object invoke() {
+        return new dx1();
+    }
+}

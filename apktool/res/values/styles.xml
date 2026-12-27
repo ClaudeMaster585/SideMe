@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Glance.AppWidget.Background" parent="">
+        <item name="android:id">@android:id/background</item>
+    </style>
+    <style name="DialogWindowTheme">
+        <item name="android:windowClipToOutline">false</item>
+    </style>
+    <style name="EdgeToEdgeFloatingDialogTheme" parent="@android:style/Theme.DeviceDefault.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowElevation">0.0dp</item>
+        <item name="android:windowClipToOutline">false</item>
+    </style>
+    <style name="EdgeToEdgeFloatingDialogWindowTheme">
+        <item name="android:dialogTheme">@style/EdgeToEdgeFloatingDialogTheme</item>
+    </style>
+    <style name="FloatingDialogWindowTheme">
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowClipToOutline">false</item>
+    </style>
+    <style name="Glance.AppWidget.Background" parent="@style/Base.Glance.AppWidget.Background">
+        <item name="android:padding">8.0dp</item>
+    </style>
+    <style name="Glance.AppWidget.Background.Error" parent="@style/Glance.AppWidget.Background">
+        <item name="android:background">@drawable/glance_error_layout_background</item>
+    </style>
+    <style name="Glance.AppWidget.Background.Loading" parent="@style/Glance.AppWidget.Background">
+        <item name="android:background">@drawable/glance_loading_layout_background</item>
+    </style>
+    <style name="Glance.AppWidget.Box" parent="" />
+    <style name="Glance.AppWidget.Button" parent="" />
+    <style name="Glance.AppWidget.CheckBox" parent="" />
+    <style name="Glance.AppWidget.CheckBoxBackport" parent="" />
+    <style name="Glance.AppWidget.CheckBoxIcon" parent="" />
+    <style name="Glance.AppWidget.CheckBoxText" parent="" />
+    <style name="Glance.AppWidget.CircularProgressIndicator" parent="" />
+    <style name="Glance.AppWidget.Column" parent="" />
+    <style name="Glance.AppWidget.LinearProgressIndicator" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/glance_progress_horizontal</item>
+    </style>
+    <style name="Glance.AppWidget.List" parent="" />
+    <style name="Glance.AppWidget.RadioButton" parent="" />
+    <style name="Glance.AppWidget.RadioButtonIcon" parent="" />
+    <style name="Glance.AppWidget.RadioButtonText" parent="" />
+    <style name="Glance.AppWidget.Row" parent="" />
+    <style name="Glance.AppWidget.Switch" parent="" />
+    <style name="Glance.AppWidget.SwitchBackport" parent="" />
+    <style name="Glance.AppWidget.SwitchText" parent="" />
+    <style name="Glance.AppWidget.SwitchThumb" parent="" />
+    <style name="Glance.AppWidget.SwitchTrack" parent="" />
+    <style name="Glance.AppWidget.Text" parent="">
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="Glance.AppWidget.TextAppearance.Bold" parent="">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Glance.AppWidget.Theme" parent="@android:style/Theme.DeviceDefault" />
+    <style name="Glance.AppWidget.Theme.GridChildren" parent="" />
+    <style name="Glance.AppWidget.Theme.ListChildren" parent="" />
+    <style name="Glance.AppWidget.VerticalGrid" parent="" />
+    <style name="TextAppearance.Compat.Notification" parent="@android:style/TextAppearance.Material.Notification" />
+    <style name="TextAppearance.Compat.Notification.Info" parent="@android:style/TextAppearance.Material.Notification.Info" />
+    <style name="TextAppearance.Compat.Notification.Line2" parent="@style/TextAppearance.Compat.Notification.Info" />
+    <style name="TextAppearance.Compat.Notification.Time" parent="@android:style/TextAppearance.Material.Notification.Time" />
+    <style name="TextAppearance.Compat.Notification.Title" parent="@android:style/TextAppearance.Material.Notification.Title" />
+    <style name="Theme.Hidden" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.PlayCore.Transparent" parent="@android:style/Theme">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="Theme.SideMe" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorBackground">@color/splash_background</item>
+        <item name="android:textColorPrimary">@color/text_white</item>
+        <item name="android:textColorSecondary">@color/text_gray</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:textColorHint">@color/text_gray</item>
+        <item name="android:statusBarColor">@color/splash_background</item>
+        <item name="android:navigationBarColor">@color/splash_background</item>
+    </style>
+    <style name="Theme.SideMe.Launch" parent="@style/Theme.SideMe">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:statusBarColor">@color/splash_background</item>
+        <item name="android:navigationBarColor">@color/splash_background</item>
+    </style>
+    <style name="Widget.Compat.NotificationActionContainer" parent="">
+        <item name="android:background">@drawable/notification_action_background</item>
+    </style>
+    <style name="Widget.Compat.NotificationActionText" parent="">
+        <item name="android:textAppearance">?android:textAppearanceButton</item>
+        <item name="android:textSize">@dimen/notification_action_text_size</item>
+        <item name="android:textColor">@color/androidx_core_secondary_text_default_material_light</item>
+    </style>
+    <style name="Widget.Glance.AppWidget.CallbackTrampoline" parent="@android:style/Theme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

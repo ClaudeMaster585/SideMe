@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="#ff33124d" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_basic_done_for_today" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center|top" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17.0dp">
+        <ImageView android:layout_width="23.0dp" android:layout_height="29.0dp" android:src="@drawable/widget_flame_lit" android:importantForAccessibility="no" />
+        <TextView android:textSize="33.0dp" android:textColor="#ffffc242" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="8" android:includeFontPadding="false" android:fontFamily="sans-serif-black" android:layout_marginStart="6.0dp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,142 @@
+.class final Lcom/google/android/gms/internal/firebase-auth-api/zzam;
+.super Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+.source "SourceFile"
+
+
+# instance fields
+.field private final transient zza:I
+
+.field private final transient zzb:I
+
+.field private final synthetic zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/firebase-auth-api/zzah;II)V
+    .locals 0
+
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    invoke-direct {p0}, Lcom/google/android/gms/internal/firebase-auth-api/zzah;-><init>()V
+
+    iput p2, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza:I
+
+    iput p3, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzb:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final get(I)Ljava/lang/Object;
+    .locals 1
+
+    iget v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzb:I
+
+    invoke-static {p1, v0}, Lcom/google/android/gms/internal/firebase-auth-api/zzu;->zza(II)I
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    iget p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza:I
+
+    add-int/2addr p1, p0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final size()I
+    .locals 0
+
+    iget p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzb:I
+
+    return p0
+.end method
+
+.method public final synthetic subList(II)Ljava/util/List;
+    .locals 0
+
+    invoke-virtual {p0, p1, p2}, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza(II)Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final zza()I
+    .locals 2
+
+    .line 18
+    iget-object v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/firebase-auth-api/zzag;->zzb()I
+
+    move-result v0
+
+    iget v1, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza:I
+
+    add-int/2addr v0, v1
+
+    iget p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzb:I
+
+    add-int/2addr v0, p0
+
+    return v0
+.end method
+
+.method public final zza(II)Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+    .locals 1
+
+    iget v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzb:I
+
+    invoke-static {p1, p2, v0}, Lcom/google/android/gms/internal/firebase-auth-api/zzu;->zza(III)V
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    iget p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza:I
+
+    add-int/2addr p1, p0
+
+    add-int/2addr p2, p0
+
+    invoke-virtual {v0, p1, p2}, Lcom/google/android/gms/internal/firebase-auth-api/zzah;->subList(II)Ljava/util/List;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    return-object p0
+.end method
+
+.method public final zzb()I
+    .locals 1
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/firebase-auth-api/zzag;->zzb()I
+
+    move-result v0
+
+    iget p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zza:I
+
+    add-int/2addr v0, p0
+
+    return v0
+.end method
+
+.method public final zze()[Ljava/lang/Object;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzam;->zzc:Lcom/google/android/gms/internal/firebase-auth-api/zzah;
+
+    invoke-virtual {p0}, Lcom/google/android/gms/internal/firebase-auth-api/zzag;->zze()[Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="ai_project_in_steps">
+        <item quantity="one">(in %1$d step)</item>
+        <item quantity="other">(in %1$d steps)</item>
+    </plurals>
+    <plurals name="bigproject_view_replies">
+        <item quantity="one">View %1$d replies</item>
+        <item quantity="other">View %1$d replies</item>
+    </plurals>
+    <plurals name="christmas_art_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="christmas_art_days_short">
+        <item quantity="one">%1$d d</item>
+        <item quantity="other">%1$d d</item>
+    </plurals>
+    <plurals name="components_toast_quests_completed">
+        <item quantity="one">%1$d quest completed</item>
+        <item quantity="other">%1$d quests completed</item>
+    </plurals>
+    <plurals name="gem_store_short">
+        <item quantity="one">"You're %1$s gem short"</item>
+        <item quantity="other">"You're %1$s gems short"</item>
+    </plurals>
+    <plurals name="heart_earned_keys_left">
+        <item quantity="one">%1$d earned key left</item>
+        <item quantity="other">%1$d earned keys left</item>
+    </plurals>
+    <plurals name="heart_keys_left_today">
+        <item quantity="one">%1$d key left today</item>
+        <item quantity="other">%1$d keys left today</item>
+    </plurals>
+    <plurals name="heart_keys_left_today_earned">
+        <item quantity="one">%1$d key left today, %2$d earned</item>
+        <item quantity="other">%1$d keys left today, %2$d earned</item>
+    </plurals>
+    <plurals name="league_time_days">
+        <item quantity="one">%1$d DAY</item>
+        <item quantity="other">%1$d DAYS</item>
+    </plurals>
+    <plurals name="level_progress_in_a_row">
+        <item quantity="one">%1$d IN A ROW!</item>
+        <item quantity="other">%1$d IN A ROW!</item>
+    </plurals>
+    <plurals name="level_quest_points">
+        <item quantity="one">+%1$d Quest Point!</item>
+        <item quantity="other">+%1$d Quest Points!</item>
+    </plurals>
+    <plurals name="project_opening_in_steps">
+        <item quantity="one">in %1$d step</item>
+        <item quantity="other">in %1$d steps</item>
+    </plurals>
+    <plurals name="quest_days_left">
+        <item quantity="one">%1$d DAYS</item>
+        <item quantity="other">%1$d DAYS</item>
+    </plurals>
+    <plurals name="quest_reward_gained_gems">
+        <item quantity="one">+%1$s gem gained!</item>
+        <item quantity="other">+%1$s gems gained!</item>
+    </plurals>
+    <plurals name="quest_reward_gained_keys">
+        <item quantity="one">+%1$s key gained!</item>
+        <item quantity="other">+%1$s keys gained!</item>
+    </plurals>
+    <plurals name="quest_title_complete_levels">
+        <item quantity="one">Complete %d level</item>
+        <item quantity="other">Complete %d levels</item>
+    </plurals>
+    <plurals name="quest_title_correct_in_a_row">
+        <item quantity="one">Get 10 in a row in %d lesson</item>
+        <item quantity="other">Get 10 in a row in %d lessons</item>
+    </plurals>
+    <plurals name="quest_title_earn_quest_points">
+        <item quantity="one">Earn %d Quest Point</item>
+        <item quantity="other">Earn %d Quest Points</item>
+    </plurals>
+    <plurals name="quest_title_finish_units">
+        <item quantity="one">Finish %d unit</item>
+        <item quantity="other">Finish %d units</item>
+    </plurals>
+    <plurals name="quest_title_invite_friends">
+        <item quantity="one">Invite %d friend</item>
+        <item quantity="other">Invite %d friends</item>
+    </plurals>
+    <plurals name="quest_title_perfect_levels">
+        <item quantity="one">Complete %d perfect level</item>
+        <item quantity="other">Complete %d perfect levels</item>
+    </plurals>
+    <plurals name="quest_title_reach_streak">
+        <item quantity="one">Reach %d-day streak</item>
+        <item quantity="other">Reach %d-day streak</item>
+    </plurals>
+    <plurals name="quest_title_spend_minutes">
+        <item quantity="one">Spend %d minute learning</item>
+        <item quantity="other">Spend %d minutes learning</item>
+    </plurals>
+    <plurals name="recap_concepts">
+        <item quantity="one">%1$d concept</item>
+        <item quantity="other">%1$d concepts</item>
+    </plurals>
+    <plurals name="streak_covers_missed_days">
+        <item quantity="one">Covers %1$d missed day</item>
+        <item quantity="other">Covers %1$d missed days</item>
+    </plurals>
+    <plurals name="streak_days_in_a_row">
+        <item quantity="one">day in a row!</item>
+        <item quantity="other">days in a row!</item>
+    </plurals>
+    <plurals name="streak_days_practiced">
+        <item quantity="one">Day practiced</item>
+        <item quantity="other">Days practiced</item>
+    </plurals>
+    <plurals name="streak_flame_label">
+        <item quantity="one">day streak!</item>
+        <item quantity="other">day streak!</item>
+    </plurals>
+    <plurals name="streak_freezes_used">
+        <item quantity="one">Freeze used</item>
+        <item quantity="other">Freezes used</item>
+    </plurals>
+    <plurals name="streak_is_protected">
+        <item quantity="one">"Your %1$s day streak
+is %2$s"</item>
+        <item quantity="other">"Your %1$s day streak
+is %2$s"</item>
+    </plurals>
+    <plurals name="streak_protect_with">
+        <item quantity="one">"Protect your %1$s day streak
+with %2$s"</item>
+        <item quantity="other">"Protect your %1$s day streak
+with %2$s"</item>
+    </plurals>
+    <plurals name="tailor_gems_short">
+        <item quantity="one">%1$s gem short</item>
+        <item quantity="other">%1$s gems short</item>
+    </plurals>
+</resources>

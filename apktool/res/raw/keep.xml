@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AudioManager.SoundType resolves these raw resources at runtime via
+  Resources.getIdentifier(), which the resource shrinker cannot see. Without
+  this keep list, `isShrinkResources = true` strips the audio files from the
+  release APK and getIdentifier() returns 0, silencing correct/wrong/start
+  feedback in release builds. Every file of `res/raw` is a sound the app
+  plays, most of them found by name, so the whole folder is kept: a new sound
+  needs no line here.
+
+  The campfire story resolves its character art the same way (block data names
+  the asset, e.g. "kaito" / "kaitoHappy"), so the avatars and the header image
+  are kept by prefix — new emotion variants are covered without touching this
+  file.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/*,@drawable/pico*,@drawable/kaito*,@drawable/sensei*,@drawable/story_characters" />

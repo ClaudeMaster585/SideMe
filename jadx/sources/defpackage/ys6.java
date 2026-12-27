@@ -1,0 +1,16 @@
+package defpackage;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class ys6 {
+    public final double a;
+    public final double b;
+    public final String c;
+    public final int d;
+
+    public ys6(double d, double d2, int i, String str) {
+        this.a = d;
+        this.b = d2;
+        this.c = str;
+        this.d = i;
+    }
+}

@@ -1,0 +1,28 @@
+package app.p003rive;
+
+import app.p003rive.core.CommandQueue;
+import app.p003rive.core.StateMachineHandle;
+import defpackage.pf2;
+import defpackage.ui7;
+import defpackage.wf2;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+public /* synthetic */ class RiveCanvasSession$pointerMoveFn$1 extends wf2 implements pf2 {
+    public RiveCanvasSession$pointerMoveFn$1(Object obj) {
+        super(7, 0, CommandQueue.class, obj, "pointerMove", "pointerMove-iHGrxBs(JLapp/rive/Fit;FFIFF)V");
+    }
+
+    @Override // defpackage.pf2
+    public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7) {
+        m86invokeiHGrxBs(((StateMachineHandle) obj).m355unboximpl(), (Fit) obj2, ((Number) obj3).floatValue(), ((Number) obj4).floatValue(), ((Number) obj5).intValue(), ((Number) obj6).floatValue(), ((Number) obj7).floatValue());
+        return ui7.a;
+    }
+
+    /* JADX INFO: renamed from: invoke-iHGrxBs, reason: not valid java name */
+    public final void m86invokeiHGrxBs(long j, Fit fit, float f, float f2, int i, float f3, float f4) {
+        fit.getClass();
+        ((CommandQueue) this.receiver).m249pointerMoveiHGrxBs(j, fit, f, f2, i, f3, f4);
+    }
+}
